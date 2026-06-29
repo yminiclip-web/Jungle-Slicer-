@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jungle Slicer</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Adobe Fonts: Hier deinen Typekit-Code einfügen -->
+    <!-- <script src="https://use.typekit.net/xxxxxxx.js"></script>
+    <script>try{Typekit.load({ async: true });}catch(e){}</script> -->
+</head>
+<body class="theme-old">
+    <div class="side-bar">
+        <div class="side-bar-track">
+            <span class="side-bar-text">SAMPLE YOUR GRAFICS • SAMPLE YOUR GRAFICS • SAMPLE YOUR GRAFICS •</span>
+            <span class="side-bar-text">SAMPLE YOUR GRAFICS • SAMPLE YOUR GRAFICS • SAMPLE YOUR GRAFICS •</span>
+        </div>
+    </div>
+    <div class="theme-swipe-handle" id="themeSwipeHandle" role="button" tabindex="0" aria-label="Ziehe den Pfeil von rechts nach links, um das Design zu wechseln">
+        <div class="theme-swipe-arrow">⟵</div>
+        <div class="theme-swipe-label">Slide</div>
+        <div class="theme-swipe-state" id="themeStateLabel">Old Look</div>
+    </div>
+    <div class="theme-curtain" id="themeCurtain"></div>
+    <div class="audio-topbar">
+        <button class="audio-play-button" id="topAudioPlay">▶</button>
+        <audio id="audioPlayer" src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"></audio>
+    </div>
+    <div class="container">
+        <!-- HEADER: Titel "Jungle Slicer" mit About Dropdown -->
+        <header class="header">
+            <img src="assets/logo.png" alt="Jungle Slicer" class="site-logo">
+            <h1 class="title sr-only">Jungle Slicer</h1>
+            <div class="about-dropdown">
+                <button class="about-btn">About</button>
+                <div class="about-content">
+                    <p>Lade bis zu 3 Poster hoch, mixe die Teile und erstelle neues Kunstwerk.</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT: Upload-Bereich und Steuerung -->
+        <main class="main-content">
+            <!-- OUTPUT SIZE SECTION: Minimalistische Größen-Einstellungen -->
+            <section class="output-size-section">
+                <h2 class="section-title sr-only">Output format</h2>
+
+                <div class="output-row">
+                    <div class="preset-row">
+                        <button class="preset-simple" data-mm-width="420" data-mm-height="594">DIN A2</button>
+                        <button class="preset-simple" data-mm-width="297" data-mm-height="420">DIN A3</button>
+                        <button class="preset-simple" data-mm-width="210" data-mm-height="297">DIN A4</button>
+                    </div>
+
+                    <div class="custom-row">
+                        <input type="number" id="outputWidth" class="size-input" value="210" min="1">
+                        <span class="dim-sep">×</span>
+                        <input type="number" id="outputHeight" class="size-input" value="297" min="1">
+                        <select id="unitSelect" class="unit-select">
+                            <option value="mm">mm</option>
+                            <option value="px">px</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p class="size-info" id="sizeInfo">Current size: DIN A4 — 210×297 mm</p>
+            </section>
+
+            <!-- UPLOAD SECTION: Drag-and-drop & File Input für bis zu 3 Bilder -->
+            <section class="upload-section">
+                <h2 class="section-title">Upload images</h2>
+                <div class="upload-grid">
+                    <!-- Dropzone 1 -->
+                    <div class="dropzone" id="dropzone_1">
+                        <div class="dropzone-content">
+                            <p class="dropzone-text">Image 1 (required)</p>
+                        </div>
+                        <input 
+                            type="file" 
+                            id="fileInput_1" 
+                            accept=".jpg,.jpeg,.png"
+                            data-image-index="1"
+                            style="display: none;">
+                    </div>
+
+                    <!-- Dropzone 2 -->
+                    <div class="dropzone" id="dropzone_2">
+                        <div class="dropzone-content">
+                            <p class="dropzone-text">Image 2 (optional)</p>
+                        </div>
+                        <input 
+                            type="file" 
+                            id="fileInput_2" 
+                            accept=".jpg,.jpeg,.png"
+                            data-image-index="2"
+                            style="display: none;">
+                    </div>
+
+                    <!-- Dropzone 3 -->
+                    <div class="dropzone" id="dropzone_3">
+                        <div class="dropzone-content">
+                            <p class="dropzone-text">Image 3 (optional)</p>
+                        </div>
+                        <input 
+                            type="file" 
+                            id="fileInput_3" 
+                            accept=".jpg,.jpeg,.png"
+                            data-image-index="3"
+                            style="display: none;">
+                    </div>
+                </div>
+            </section>
+
+            <!-- PREVIEW SECTION: Bild Vorschau nach Upload -->
+            <section class="preview-section" id="previewSection_upload" style="display: none;">
+                <h2 class="section-title">Preview</h2>
+                <div class="preview-grid">
+                    <div class="preview-item" id="previewItem_1">
+                        <canvas id="canvasOriginal_1" class="canvas-display"></canvas>
+                    </div>
+                    <div class="preview-item" id="previewItem_2" style="display: none;">
+                        <canvas id="canvasOriginal_2" class="canvas-display"></canvas>
+                    </div>
+                    <div class="preview-item" id="previewItem_3" style="display: none;">
+                        <canvas id="canvasOriginal_3" class="canvas-display"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTROLS: Buttons zum Slicing & Zurücksetzen -->
+            <section class="controls-section" id="controlsSection_upload" style="display: none;">
+                <button id="btnSlice_upload" class="btn btn-primary">
+                    Process image
+                </button>
+                <button id="btnReset_upload" class="btn btn-secondary">
+                    Reset
+                </button>
+                <label class="control-checkbox">
+                    <input type="checkbox" id="chkPreserveText">
+                    Protect text
+                </label>
+                <label class="control-checkbox">
+                    <input type="checkbox" id="chkUseCircles">
+                    Use circles
+                </label>
+                <div id="circleOptions" style="display: none;">
+                    <label class="control-checkbox">
+                        <input type="checkbox" id="chkOverlapCircles">
+                        Overlap circles
+                    </label>
+                </div>
+                <label class="control-checkbox">
+                    <input type="checkbox" id="chkRandomBlendmodes">
+                    Blendmodes
+                </label>
+                <label class="control-checkbox">
+                    <input type="checkbox" id="chkColorizeOverlay">
+                    Color overlay
+                </label>
+                <label class="control-checkbox">
+                    <input type="checkbox" id="chkGlobalDuotone">
+                    Duotone
+                </label>
+                <label class="control-range">
+                    <span>Opacity:</span>
+                    <input type="range" id="rngOverlayAlpha" min="0" max="100" value="60">
+                    <span id="lblOverlayAlpha">60%</span>
+                </label>
+                <button id="btnRandomizeColors" class="btn btn-secondary" disabled>New colors</button>
+            </section>
+
+            <!-- RESULT SECTION: Ergebnis nach Slicing -->
+            <section class="result-section" id="resultSection_upload" style="display: none;">
+                <div class="result-container">
+                    <h2 class="section-title">Result</h2>
+                    <canvas 
+                        id="canvasResult_upload" 
+                        class="canvas-display"></canvas>
+                </div>
+                <button id="btnDownload_upload" class="btn btn-success">
+                    Download
+                </button>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JavaScript: Tesseract für Text-Erkennung und Hauptlogik -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
