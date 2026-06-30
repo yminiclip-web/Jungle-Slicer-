@@ -96,6 +96,10 @@ function updateThemeState() {
     if (themeCurtain) {
         themeCurtain.style.width = '0';
     }
+    const arrowEl = themeSwipeHandle && themeSwipeHandle.querySelector('.theme-swipe-arrow');
+    if (arrowEl) {
+        arrowEl.textContent = isNew ? '→' : '←';
+    }
     resetBgLightAdjust();
 }
 
@@ -131,14 +135,12 @@ function handleThemeSwipeStart(event) {
 function handleThemeSwipeMove(event) {
     if (!dragActive || swipeStartX === null || swipeStartY === null) return;
     const deltaX = Math.max(0, swipeStartX - event.clientX);
-    const deltaY = Math.max(0, event.clientY - swipeStartY);
     const progress = clamp(deltaX / Math.max(1, window.innerWidth * 0.7), 0, 1);
     setCurtainWidth(progress * 100);
     if (themeSwipeHandle) {
-        themeSwipeHandle.style.right = `${Math.min(140, deltaX * 0.35)}px`;
+        // Handle travels with the left edge of the curtain
+        themeSwipeHandle.style.right = `${progress * 100}%`;
     }
-    const lightness = Math.min(MAX_DOWN_LIGHTEN, Math.max(0, (deltaY / 220) * MAX_DOWN_LIGHTEN));
-    updatePageBackgroundAdjust(lightness);
 }
 
 function completeThemeSwipe(event) {
@@ -151,11 +153,11 @@ function completeThemeSwipe(event) {
         currentTheme = currentTheme === 'new' ? 'old' : 'new';
     }
     if (themeCurtain) {
-        themeCurtain.style.transition = 'width 0.2s ease';
+        themeCurtain.style.transition = 'width 0.45s cubic-bezier(0.4, 0, 0.2, 1)';
         setCurtainWidth(0);
     }
     if (themeSwipeHandle) {
-        themeSwipeHandle.style.transition = 'right 0.2s ease';
+        themeSwipeHandle.style.transition = 'right 0.45s cubic-bezier(0.4, 0, 0.2, 1)';
         themeSwipeHandle.style.right = '0px';
     }
     swipeStartX = null;
@@ -236,6 +238,9 @@ dropzones.forEach((dropzone, index) => {
     dropzone.addEventListener('dragover', (e) => {
         e.preventDefault();
         dropzone.classList.add('drag-over');
+        if (document.body.classList.contains('theme-new') && Math.random() < 0.3) {
+            spawnDragParticle(dropzone);
+        }
     });
 
     // Drag Leave: Styling entfernen
@@ -629,6 +634,15 @@ async function sliceAndReassemble() {
             applyGlobalDuotone(lastGlobalDuotone.a, lastGlobalDuotone.b);
         }
         resultSectionUpload.style.display = 'block';
+        // #8 Curtain wipe reveal
+        if (document.body.classList.contains('theme-new')) {
+            const resContainer = document.querySelector('#resultSection_upload .result-container');
+            if (resContainer) {
+                resContainer.classList.remove('theme-reveal');
+                void resContainer.offsetWidth;
+                resContainer.classList.add('theme-reveal');
+            }
+        }
     } catch (error) {
         console.error(error);
         showError('❌ Fehler beim Erstellen des Ergebnisses. Bitte versuche es erneut.');
@@ -1143,6 +1157,53 @@ function getOutputPx() {
         return { width: mmToPx(w), height: mmToPx(h) };
     }
     return { width: Math.round(w), height: Math.round(h) };
+}
+
+// ============================================
+// NEW LOOK INTERACTIVE ENHANCEMENTS
+// ============================================
+
+// #6 Ripple effect on click
+function createRipple(event) {
+    if (!document.body.classList.contains('theme-new')) return;
+    const target = event.currentTarget;
+    const rect = target.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const ripple = document.createElement('span');
+    ripple.className = 'theme-ripple';
+    ripple.style.width = ripple.style.height = `${size}px`;
+    ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+    ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+    target.appendChild(ripple);
+    ripple.addEventListener('animationend', () => ripple.remove());
+}
+
+document.querySelectorAll('.btn, .about-btn, .preset-simple, .dropzone').forEach(el => {
+    el.addEventListener('click', createRipple);
+});
+
+// #5 Hover-tilt 3D on dropzones (mouse-tracking)
+document.querySelectorAll('.dropzone').forEach(zone => {
+    zone.addEventListener('mousemove', (e) => {
+        if (!document.body.classList.contains('theme-new')) return;
+        const rect = zone.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        zone.style.transform = `perspective(600px) rotateX(${(y * -8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`;
+    });
+    zone.addEventListener('mouseleave', () => {
+        zone.style.transform = '';
+    });
+});
+
+// #7 Drag particle helper
+function spawnDragParticle(dropzone) {
+    const particle = document.createElement('span');
+    particle.className = 'theme-drag-particle';
+    particle.style.left = `${Math.random() * 90}%`;
+    particle.style.setProperty('--drift', `${(Math.random() - 0.5) * 40}px`);
+    dropzone.appendChild(particle);
+    particle.addEventListener('animationend', () => particle.remove());
 }
 
 console.log('✅ Jungle Slicer Script geladen!');

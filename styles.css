@@ -46,8 +46,13 @@ body.theme-old {
     background: #fff;
 }
 
+body.theme-old,
+body.theme-old * {
+    font-family: 'Courier New', 'Lucida Console', monospace;
+}
+
 body.theme-new {
-    background: #41a6dd;
+    background: #fff;
 }
 
 /* OUTPUT SIZE SECTION (minimal) */
@@ -136,7 +141,7 @@ body.theme-new {
 .side-bar-text {
     writing-mode: vertical-rl;
     text-orientation: upright;
-    color: #a4a26e;
+    color: #000;
     font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -536,99 +541,155 @@ body.theme-new {
     background: #2d2130;
 }
 
-/* THEME SWITCHER & NEW LOOK */
+/* THEME SWITCHER & CURTAIN REVEAL */
 .theme-swipe-handle {
     position: fixed;
     right: 0;
     top: 50%;
     transform: translateY(-50%);
-    width: 62px;
-    min-height: 160px;
-    padding: 12px 6px;
-    background: rgba(0, 0, 0, 0.05);
-    border-left: 1px solid rgba(0, 0, 0, 0.12);
+    width: 48px;
+    min-height: 140px;
+    padding: 16px 6px;
+    background: #3b2b3c;
+    border-left: 3px solid rgba(255,255,255,0.18);
+    border-radius: 10px 0 0 10px;
+    box-shadow: -4px 0 18px rgba(0,0,0,0.35);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     gap: 8px;
     z-index: 1300;
-    cursor: pointer;
-    color: #111;
+    cursor: grab;
+    color: rgba(255,255,255,0.9);
     user-select: none;
     touch-action: none;
-    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    transition: background 0.2s ease;
 }
 
 .theme-swipe-handle:hover {
-    background: rgba(0, 0, 0, 0.1);
+    background: #4d3a4e;
 }
 
 .theme-swipe-handle.dragging {
-    background: rgba(0, 0, 0, 0.16);
+    cursor: grabbing;
+    background: #5c4560;
 }
 
 .theme-swipe-arrow {
-    font-size: 24px;
+    font-size: 20px;
     line-height: 1;
-    transform: rotate(-90deg);
 }
 
 .theme-swipe-label {
-    font-size: 10px;
+    font-size: 9px;
     text-transform: uppercase;
     letter-spacing: 0.2em;
     font-weight: 700;
+    color: rgba(255,255,255,0.7);
 }
 
+.theme-swipe-state {
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    opacity: 0.55;
+    text-align: center;
+    color: rgba(255,255,255,0.8);
+}
+
+/* THEATRICAL CURTAIN */
 .theme-curtain {
     position: fixed;
     top: 0;
     bottom: 0;
     right: 0;
     width: 0;
-    background: #41a6dd;
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+    overflow: hidden;
     pointer-events: none;
-    transition: width 0.2s ease, background 0.2s ease;
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 1250;
+    /* velvet fabric base */
+    background-color: #3b2b3c;
+    /* subtle horizontal weave texture */
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 38px,
+            rgba(255,255,255,0.03) 38px,
+            rgba(255,255,255,0.03) 40px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,0.2) 0%,
+            transparent 30%,
+            rgba(255,255,255,0.04) 60%,
+            rgba(0,0,0,0.15) 100%
+        );
 }
 
-body.theme-new .theme-curtain {
-    background: rgba(255, 255, 255, 0.92);
-}
-
+/* curtain fold — bright highlight on the left edge (the "fold" of the fabric) */
 .theme-curtain::before {
     content: '';
     position: absolute;
     top: 0;
-    right: 0;
     bottom: 0;
     left: 0;
-    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.7) 40%, rgba(255,255,255,0.95) 100%);
+    width: 22px;
+    background: linear-gradient(90deg,
+        rgba(255,255,255,0.55) 0px,
+        rgba(255,255,255,0.22) 4px,
+        rgba(0,0,0,0.3) 12px,
+        rgba(0,0,0,0.08) 18px,
+        transparent 22px
+    );
     pointer-events: none;
 }
 
-.theme-swipe-handle.dragging {
-    background: rgba(0, 0, 0, 0.14);
+/* curtain rings at the top */
+.theme-curtain::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.5) 0px,
+        rgba(255,255,255,0.5) 8px,
+        rgba(0,0,0,0.4) 8px,
+        rgba(0,0,0,0.4) 10px,
+        transparent 10px,
+        transparent 22px
+    );
+    pointer-events: none;
 }
 
-.theme-swipe-state {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    opacity: 0.8;
-    text-align: center;
+body.theme-new,
+body.theme-new * {
+    font-family: 'Riant Display', 'Trebuchet MS', sans-serif;
+    color: inherit;
 }
 
 body.theme-new {
-    font-family: 'Riant Display', 'Futura', 'Trebuchet MS', sans-serif;
     color: #1d1d1d;
+    text-transform: uppercase;
 }
 
 body.theme-new .header {
     background: transparent;
     border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Let the blue background show through everywhere, including behind the header */
+body.theme-new .container {
+    background: transparent;
+}
+
+body.theme-new {
+    background: #fff;
 }
 
 body.theme-new .site-logo {
@@ -653,9 +714,9 @@ body.theme-new .preset-simple,
 body.theme-new .unit-select,
 body.theme-new .size-input,
 body.theme-new .btn-primary {
-    background: #3b2b3c;
-    color: #fff;
-    border-color: #3b2b3c;
+    background: #abd47b;
+    color: #1e1520;
+    border-color: #abd47b;
 }
 
 body.theme-new .about-btn:hover,
@@ -663,11 +724,11 @@ body.theme-new .dropzone:hover,
 body.theme-new .btn:hover:not(:disabled),
 body.theme-new .preset-simple:hover,
 body.theme-new .btn-primary:hover:not(:disabled) {
-    background: #2d2130;
+    background: #c4e096;
 }
 
 body.theme-new .dropzone {
-    color: #fff;
+    color: #1e1520;
 }
 
 body.theme-new .about-content {
@@ -676,17 +737,19 @@ body.theme-new .about-content {
 }
 
 body.theme-new .main-content {
-    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 12px, rgba(255,255,255,0.08) 12px 24px);
+    background-color: #f7f7f5;
+    background-image: repeating-linear-gradient(90deg, rgba(0,0,0,0.04) 0 12px, rgba(0,0,0,0.015) 12px 24px);
     border-radius: 18px;
     padding: 20px;
 }
 
 body.theme-new .side-bar {
-    background: #e8d8c7;
+    background: #382a3a;
 }
 
-body.theme-new .side-bar-text {
-    color: #7a6b57;
+body.theme-new .side-bar-text:nth-child(1),
+body.theme-new .side-bar-text:nth-child(2) {
+    color: #f7f7f5;
 }
 
 body.theme-new .size-input,
@@ -695,35 +758,191 @@ body.theme-new .preset-simple {
     background: rgba(255,255,255,0.85);
 }
 
-body.theme-new .preview-item,
-body.theme-new .result-container {
-    border-color: rgba(0,0,0,0.08);
+/* Checkboxes styled like the DIN preset pill buttons */
+body.theme-new .control-checkbox {
+    background: #abd47b;
+    color: #1e1520;
+    border-color: transparent;
+    cursor: pointer;
+    user-select: none;
+}
+
+body.theme-new .control-checkbox input[type="checkbox"] {
+    display: none;
+}
+
+/* Checked state: lighter green = active */
+body.theme-new .control-checkbox:has(input:checked) {
+    background: #c4e096;
+    color: #1e1520;
+    box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.18);
+}
+
+/* No white frame around uploaded images in preview */
+body.theme-new .preview-item {
+    background: transparent;
+    border: none;
+    padding: 0;
+    min-height: unset;
 }
 
 body.theme-new .canvas-display {
-    border-color: rgba(0,0,0,0.08);
+    border: none;
 }
 
-body.theme-new .theme-swipe-state {
-    color: #3b3b3b;
+body.theme-new .result-container {
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* #4 Staggered fade-in of the main sections when the new look appears */
+body.theme-new .output-size-section,
+body.theme-new .upload-section,
+body.theme-new .preview-section,
+body.theme-new .controls-section,
+body.theme-new .result-section {
+    animation: themeFadeSlideUp 0.55s ease both;
+}
+
+body.theme-new .output-size-section { animation-delay: 0.05s; }
+body.theme-new .upload-section { animation-delay: 0.15s; }
+body.theme-new .preview-section { animation-delay: 0.25s; }
+body.theme-new .controls-section { animation-delay: 0.35s; }
+body.theme-new .result-section { animation-delay: 0.45s; }
+
+@keyframes themeFadeSlideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* #5 Hover-tilt — smooth out the JS-driven rotateX/Y on the dropzones */
+body.theme-new .dropzone {
+    transition: transform 0.15s ease, background 0.2s ease;
+}
+
+/* #2 Floating label that slides up from below on dropzone hover */
+body.theme-new .dropzone {
+    position: relative;
+    overflow: hidden;
+}
+
+body.theme-new .dropzone-content {
+    transition: transform 0.3s ease;
+}
+
+body.theme-new .dropzone:hover .dropzone-content {
+    transform: translateY(-8px);
+}
+
+body.theme-new .dropzone::after {
+    content: 'Drop to upload';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    text-align: center;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    pointer-events: none;
+}
+
+body.theme-new .dropzone:hover::after {
+    opacity: 0.9;
+    transform: translateY(0);
+}
+
+/* #6 Ripple effect on button / dropzone click */
+body.theme-new .btn,
+body.theme-new .about-btn,
+body.theme-new .preset-simple {
+    position: relative;
+    overflow: hidden;
+}
+
+body.theme-new .theme-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    transform: scale(0);
+    opacity: 0.6;
+    pointer-events: none;
+    animation: themeRippleAnim 0.6s ease-out;
+}
+
+@keyframes themeRippleAnim {
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* #7 Drag-particle effect while a file hovers over a dropzone */
+body.theme-new .theme-drag-particle {
+    position: absolute;
+    bottom: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+    animation: themeParticleFloat 0.9s ease-out forwards;
+}
+
+@keyframes themeParticleFloat {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translate(var(--drift, 0px), -60px) scale(0.3);
+        opacity: 0;
+    }
+}
+
+/* #8 Curtain-style wipe reveal for the finished result */
+body.theme-new .result-container {
+    position: relative;
+    overflow: hidden;
+}
+
+body.theme-new .result-container.theme-reveal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #3b2b3c;
+    z-index: 5;
+    animation: themeCurtainWipe 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes themeCurtainWipe {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
+}
+
+/* Keep handle text white in both themes — dark background always */
+body.theme-new .theme-swipe-handle,
+body.theme-new .theme-swipe-handle * {
+    color: rgba(255, 255, 255, 0.88);
 }
 
 @media (max-width: 980px) {
     .theme-swipe-handle {
-        width: 52px;
-        min-height: 140px;
+        width: auto;
+        min-height: unset;
         top: auto;
-        bottom: 20px;
+        bottom: 16px;
         transform: none;
         right: 12px;
         border-left: none;
-        border-top: 1px solid rgba(0,0,0,0.12);
+        border-top: 3px solid rgba(255,255,255,0.18);
+        border-radius: 10px 10px 0 0;
         flex-direction: row;
-        padding: 10px 12px;
-    }
-
-    .theme-swipe-arrow {
-        transform: rotate(0deg);
+        padding: 10px 16px;
+        gap: 10px;
     }
 
     .theme-swipe-label,
